@@ -1,0 +1,123 @@
+*mentor.txt*  Contextual development mentor for Neovim 0.10+
+
+Mentor can propose code for you to review and insert in the current buffer.
+Source, setup and full configuration: README.md in the plugin directory.
+
+COMMANDS                                                   *:Mentor* *mentor*
+
+:Mentor / :Mentor chat
+    Open the right-hand chat and focus its question box.
+:Mentor toggle / :Mentor new
+    Show or hide the chat, or start a new conversation.
+:[range]Mentor function
+    Explain the enclosing function and why it is called. Uses local LSP
+    references when available. An explicit range explains those lines.
+:Mentor symbol
+    Explain the exact symbol at the cursor, its definition and its uses.
+:[range]Mentor function-review / :[range]Mentor tests
+    Review the function or propose concrete test cases in the chat.
+:Mentor discuss [question]
+    Send a free-form question or follow-up, or focus the question box.
+    Starting from an unnamed buffer allows chat without source code.
+:Mentor write [task]
+    Propose top-level code using the current file as context, or open the
+    question box for this action. Tree-sitter locates a boundary near the
+    cursor, after the enclosing top-level declaration when inside one.
+:Mentor insert
+    Preview one complete fenced snippet from a write reply. Press y to
+    insert it as a single undoable buffer change or q to cancel.
+:[range]Mentor hint [level] [--expert] [question]
+    Guiding question about selected lines or the current function.
+:[range]Mentor review [level] [--expert]
+    Bounded code review with evidence and line references.
+:[range]Mentor explain [--expert]
+    Explain behavior and invariants. No replacement implementation.
+:Mentor risks / optimize [question]
+    Reason about risks or performance in a standalone response.
+:Mentor preview
+    Inspect the exact request. Press y to send or q to cancel.
+:Mentor local
+    Local diagnostic reports only. Does not need an API key.
+:Mentor mode [silent|active|pair]
+    Active mode adds local indicators; no automatic API requests in any mode.
+:Mentor level [socratic|hint|explain|example|patch]
+    Set the starting hint depth. Patch is text for manual review only.
+:Mentor include [path] / exclude path
+    Explicit project-local related files; subject to privacy checks and limits.
+:Mentor open / cancel / status / recap / clear
+    Previous answer, cancellation, limits, local event recap, clear session data.
+    Clear also removes conversations and drafts. Spend counters are retained.
+:Mentor memory [project|developer]
+:Mentor remember project [note]
+:Mentor edit project {id} [new text]
+:Mentor forget project {id|all}
+:Mentor export project /absolute/path.json
+    Explicit local learning notes. Never automatically added to requests.
+:checkhealth mentor
+    Check local dependencies and credential availability without a network call.
+
+WINDOW KEYS                                                *mentor-keys*
+
+Consent preview: y sends the shown snapshot, q or Escape cancels.
+Chat: i from the transcript opens the question box. Ctrl-S submits from
+the question box, or use Enter in Normal mode. Tab moves from the question
+box to the transcript and from the transcript to code. Enter in the
+transcript follows L<number> or relative/path:L<number> to source.
+p opens the insertion preview from the current reply.
+q hides the sidebar. The conversation stays available in this tab and project.
+
+Answer: s question, h hint, e explain, x example, p proposed diff.
+Each new level prepares a new request with consent by default.
+Enter returns to the first L<number> citation on the current answer line.
+q or Escape closes and cancels an unfinished request. Normal Vim scrolling works.
+
+No global keys are installed. After setup you may map:
+    <Plug>(MentorChat)    <Plug>(MentorFunction)    <Plug>(MentorSymbol)
+    <Plug>(MentorFunctionReview)    <Plug>(MentorTests)
+    <Plug>(MentorWrite)    <Plug>(MentorInsert)
+    <Plug>(MentorHint)    <Plug>(MentorReview)    <Plug>(MentorExplain)
+Function, review, tests, hint and explain also accept whole lines in Visual mode.
+
+PRIVACY                                                    *mentor-privacy*
+
+Default: silent mode, guiding questions and per-request consent.
+Insertion requires its own confirmation and changes the editor buffer only.
+No background cloud requests. API calls use one bounded context snapshot.
+Chat can include recent completed turns. The sources behind those turns must
+still match and pass the project's sharing policy.
+Git ignore, .mentorignore and built-in credential exclusions apply to all sources.
+Redaction is heuristic: inspect the preview before sharing confidential code.
+OPENAI_API_KEY is read from the environment or an explicitly configured env_file.
+The current project's .env is never automatically loaded or sent.
+API keys go to curl stdin, never argv or request logs. No shell is used.
+HTTPS is required; explicitly trusted loopback servers may use HTTP.
+Cancelling cannot recall already transmitted data or provider charges.
+See SECURITY.md for assumptions and limits.
+
+CONFIGURATION                                              *mentor-setup*
+>
+    require("mentor").setup({
+      mode = "silent",
+      language = "Українська",
+      prompts = {
+        global = "Keep the answers concise.",
+        actions = { ["function-review"] = "Focus on resource lifetime." },
+      },
+      chat = { history_turns = 6, history_bytes = 12000 },
+      provider = {
+        model = "gpt-4.1-mini",
+        expert_model = "gpt-4.1",
+        env_file = vim.fn.expand("~/Workspace/tools/nvim-mentor-ai/.env"),
+      },
+      privacy = { consent = "always", redact_secrets = true },
+    })
+<
+All defaults live in lua/mentor/config.lua. Partial overrides are supported.
+The prompts.actions keys are subcommands, for example "function", "symbol",
+"function-review", "tests" and "discuss". Re-running setup clears chat and
+cancels pending requests.
+Request and output-token limits are per process, not a money budget. Failed and
+cancelled requests still reserve their full maximum output-token allowance.
+The OpenAI-compatible adapter uses provider.api="chat" and an explicit endpoint.
+
+vim:tw=78:ts=8:ft=help:norl:
