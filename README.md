@@ -1,4 +1,4 @@
-# Mentor для Neovim
+# vimwok-ai-mentor
 
 Mentor відкриває чат поруч із кодом, пояснює поточну функцію або символ
 під курсором, робить рев’ю й допомагає підібрати тести.
@@ -7,16 +7,15 @@ Mentor відкриває чат поруч із кодом, пояснює по
 Відповіді прив’язані до знімка коду. У чаті можна поставити уточнення,
 перейти до процитованого рядка й продовжити розмову після закриття панелі.
 
-## Встановлення у профіль nvim-ide
+## Встановлення у профіль VimWok IDE
 
 Профіль `developer` встановлює модуль `ai-mentor` із комплекту. У власному профілі на основі `developer` додай його через `--add ai-mentor`. Для запитів до провайдера задай `OPENAI_API_KEY` в оточенні Neovim. Команда `:Mentor local` показує локальні підказки.
 
 ## Швидкий запуск у вашому оточенні
 
-У `~/Workspace/tools/nvim-ide-ws/dev/nvim-ide` підготовлена гілка
-`feature/mentor-local`. Плагін підключений із цього каталогу, ключ — із тутешнього
-`.env` або експортованого `OPENAI_API_KEY`. Особиста конфігурація `~/.config/nvim`
-не змінюється.
+Скрипт використовує сусідній checkout `vimwok-ide`. Якщо IDE лежить в іншому
+каталозі, задай його через `NVIM_MENTOR_IDE`. Ключ береться з `.env` цього
+репозиторію або з експортованого `OPENAI_API_KEY`.
 
 ```sh
 ./scripts/launch-ide.sh /шлях/до/проєкту/файл.lua
@@ -76,11 +75,11 @@ Mentor відкриває чат поруч із кодом, пояснює по
 або додайте каталог до `runtimepath` і викличте:
 
 ```lua
-vim.opt.rtp:prepend(vim.fn.expand("~/Workspace/tools/nvim-mentor-ai"))
+vim.opt.rtp:prepend(vim.fn.expand("~/vimwok-ai-mentor"))
 require("mentor").setup({
   language = "Українська",
   provider = {
-    env_file = vim.fn.expand("~/Workspace/tools/nvim-mentor-ai/.env"),
+    env_file = vim.fn.expand("~/vimwok-ai-mentor/.env"),
   },
 })
 ```
@@ -296,14 +295,14 @@ production.yaml
 make test                 # Neovim + curl + Git + локальний SSE; без зовнішнього API
 make check                # форматування, Python-синтаксис, whitespace
 python3 tests/terminal.py # справжні клавіші у власній tmux-сесії
-python3 tests/terminal.py --ide ~/Workspace/tools/nvim-ide-ws/dev/nvim-ide
+python3 tests/terminal.py --ide ../vimwok-ide
 make test-live            # явний дозвіл на 2 невеликі платні запити із синтетичним прикладом
 ```
 
 Для термінальних перевірок потрібен `tmux`, для форматування — `stylua`.
 Артефакти перевірок лежать у проігнорованому `dev/`; реальний ключ не друкується.
 Для `:help mentor` поза менеджером плагінів виконайте
-`:helptags ~/Workspace/tools/nvim-mentor-ai/doc` один раз.
+`:helptags ~/vimwok-ai-mentor/doc` один раз.
 
 Реалізовано Lua-first основу, а не всі майбутні етапи концепції. Немає повного
 міжфайлового графа викликів, автономного аналізу проєкту, виконання тестів моделлю,
@@ -314,7 +313,7 @@ Go-демона або адаптерів інших редакторів. На�
 <!-- package-keys -->
 ## Клавіші у профілі розробника
 
-`<leader>` — пробіл.
+`<leader>` - пробіл.
 
 | Клавіші | Режим | Дія |
 | --- | --- | --- |

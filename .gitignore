@@ -4,6 +4,5 @@
 dev/*
 !dev/.gitkeep
 tests/.work/
-doc/tags
 *.log
 __pycache__/

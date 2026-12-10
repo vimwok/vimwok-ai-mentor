@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise actual keypresses in an isolated tmux Neovim, optionally with nvim-ide."""
+"""Exercise actual keypresses in an isolated tmux Neovim, optionally with VimWok IDE."""
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 import argparse
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--ide", type=Path, help="nvim-ide checkout (uses copied plugin caches)")
+    parser.add_argument("--ide", type=Path, help="VimWok IDE checkout (uses copied plugin caches)")
     args = parser.parse_args()
     work = ROOT / "dev" / ("ide-terminal" if args.ide else "terminal")
     work.mkdir(parents=True, exist_ok=True)

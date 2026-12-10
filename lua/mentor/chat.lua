@@ -162,7 +162,7 @@ local function render(session, follow)
     if turn.snapshot and turn.snapshot.context.file ~= "" then
       local code = turn.snapshot.context
       append(
-        ("%s:%d–%d%s"):format(
+        ("%s:%d-%d%s"):format(
           code.file,
           code.first,
           code.last,
@@ -391,7 +391,7 @@ end
 
 function M.begin(session, question, write)
   local turn =
-    { question = question, status = "збираю контекст…", answer = "", write = write }
+    { question = question, status = "збираю контекст...", answer = "", write = write }
   session.turns[#session.turns + 1] = turn
   if #session.turns > 40 then
     table.remove(session.turns, 1)
@@ -405,7 +405,7 @@ function M.begin(session, question, write)
     render(session)
   end
   function view.start()
-    turn.status = "відповідаю…"
+    turn.status = "відповідаю..."
     render(session)
   end
   function view.delta(delta)

@@ -19,4 +19,4 @@ test-terminal:
 	python3 tests/terminal.py
 
 test-ide:
-	python3 tests/terminal.py --ide "$(HOME)/Workspace/tools/nvim-ide-ws/dev/nvim-ide"
+	python3 tests/terminal.py --ide "$${NVIM_MENTOR_IDE:-$(abspath ../vimwok-ide)}"

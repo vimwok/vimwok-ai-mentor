@@ -247,7 +247,7 @@ function M.request(action, opts)
     chat_view = chat.begin(session, security.redact(opts.question or "", config), write)
     active.view = chat_view
   else
-    util.notify("збираю локальний контекст…")
+    util.notify("збираю локальний контекст...")
   end
 
   local function close_preview()

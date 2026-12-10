@@ -107,7 +107,7 @@ CONFIGURATION                                              *mentor-setup*
       provider = {
         model = "gpt-4.1-mini",
         expert_model = "gpt-4.1",
-        env_file = vim.fn.expand("~/Workspace/tools/nvim-mentor-ai/.env"),
+        env_file = vim.fn.expand("~/vimwok-ai-mentor/.env"),
       },
       privacy = { consent = "always", redact_secrets = true },
     })

@@ -6,7 +6,7 @@ import sys
 
 root, ide, work = (Path(arg).resolve() for arg in sys.argv[1:4])
 assert (root / "lua/mentor/init.lua").is_file(), "Mentor checkout not found"
-assert (ide / "lua/plugins/mentor.lua").is_file(), "Use the feature/mentor-local IDE branch"
+assert (ide / "lua/plugins/mentor.lua").is_file(), "VimWok IDE checkout not found"
 source = Path.home() / ".local/share/nvim/lazy"
 destination = work / "data" / ide.name / "lazy"
 destination.mkdir(parents=True, exist_ok=True)

@@ -105,7 +105,7 @@ function M.preview(snapshot, payload, config, send, opts)
       .. " · ліміт відповіді: "
       .. config.provider.max_output_tokens
       .. " токенів",
-    snapshot.context.file ~= "" and ("Файл: %s:%d–%d"):format(
+    snapshot.context.file ~= "" and ("Файл: %s:%d-%d"):format(
       snapshot.context.file,
       snapshot.context.first,
       snapshot.context.last
@@ -114,7 +114,7 @@ function M.preview(snapshot, payload, config, send, opts)
       .. snapshot.bytes
       .. " байтів · редагувань секретів: "
       .. snapshot.redactions,
-    "Натисніть y, щоб надіслати саме цей знімок. q / Esc — скасувати.",
+    "Натисніть y, щоб надіслати саме цей знімок. q / Esc - скасувати.",
     "Це передавання коду зовнішньому сервісу. Перевірте текст нижче; пошук секретів не дає повної гарантії.",
     "",
   }
@@ -205,7 +205,7 @@ function M.result(snapshot, action, level, config, callbacks)
     snapshot.context.file
       .. ":"
       .. snapshot.context.first
-      .. "–"
+      .. "-"
       .. snapshot.context.last
       .. " · "
       .. snapshot.context.scope,
@@ -246,7 +246,7 @@ function M.result(snapshot, action, level, config, callbacks)
     end
     vim.api.nvim_win_set_cursor(0, { math.min(target, vim.api.nvim_buf_line_count(snapshot.buf)), 0 })
   end
-  handle = M.open("Mentor · очікування…", prefix, config, {
+  handle = M.open("Mentor · очікування...", prefix, config, {
     source_buf = snapshot.buf,
     footer = " s question · h hint · e explain · x example · p diff · q close ",
     keys = keys,
