@@ -33,21 +33,31 @@ function M.open(title, lines, config, opts)
     local lines = vim.o.lines - vim.o.cmdheight
     local width = math.max(1, math.min(config.ui.width, vim.o.columns - 4))
     local height = math.max(1, math.min(config.ui.height, lines - 4))
-    return { relative = "editor", width = width, height = height,
+    return {
+      relative = "editor",
+      width = width,
+      height = height,
       row = math.max(0, math.floor((lines - height - 2) / 2)),
-      col = math.max(0, math.floor((vim.o.columns - width - 2) / 2)) }
+      col = math.max(0, math.floor((vim.o.columns - width - 2) / 2)),
+    }
   end
-  local win = vim.api.nvim_open_win(buf, true, vim.tbl_extend("force", geometry(), {
-    style = "minimal",
-    border = config.ui.border,
-    title = " " .. title .. " ",
-    title_pos = "center",
-    footer = opts.footer or " q close · <CR> source ",
-    footer_pos = "center",
-    noautocmd = true,
-  }))
+  local win = vim.api.nvim_open_win(
+    buf,
+    true,
+    vim.tbl_extend("force", geometry(), {
+      style = "minimal",
+      border = config.ui.border,
+      title = " " .. title .. " ",
+      title_pos = "center",
+      footer = opts.footer or " q close · <CR> source ",
+      footer_pos = "center",
+      noautocmd = true,
+    })
+  )
   local resize = vim.api.nvim_create_autocmd("VimResized", {
-    callback = function() vim.api.nvim_win_set_config(win, geometry()) end,
+    callback = function()
+      vim.api.nvim_win_set_config(win, geometry())
+    end,
   })
   vim.wo[win].wrap = true
   vim.wo[win].linebreak = true

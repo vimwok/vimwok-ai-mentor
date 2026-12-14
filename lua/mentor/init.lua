@@ -5,7 +5,7 @@ local security = require("mentor.security")
 local observer = require("mentor.observer")
 local chat = require("mentor.chat")
 local chat_actions = require("mentor.actions")
-local M = { version = "0.1.0" }
+local M = { version = require("mentor.version") }
 local state = {
   config = nil,
   active = nil,
